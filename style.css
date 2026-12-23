@@ -1,0 +1,666 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
+
+/* =========================
+   1. GLOBAL RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pink: #ff8fbb;
+  --purple: #a66cff;
+  --dark: #170d1b;
+  --white: #fff1f8;
+  --muted: #d9bfd0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 30px;
+}
+
+body {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  color: var(--white);
+  font-family: "Poppins", sans-serif;
+
+  background:
+    radial-gradient(ellipse at 15% 15%, #762c6044, transparent 45%),
+    radial-gradient(ellipse at 85% 85%, #593c9744, transparent 45%),
+    linear-gradient(135deg, #170d1b, #241321, #130d20);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  touch-action: manipulation;
+}
+
+/* =========================
+   2. NAVIGATION
+========================= */
+
+nav {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(12px, 3vw, 30px);
+  padding: 22px 15px;
+}
+
+nav a {
+  color: #ffd8e9;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: var(--pink);
+  text-shadow: 0 0 15px var(--pink);
+}
+
+/* =========================
+   3. PAGE LAYOUT
+========================= */
+
+.welcome,
+.page {
+  width: min(100% - 32px, 1100px);
+  min-height: 85vh;
+  margin-inline: auto;
+  padding: clamp(35px, 6vw, 75px) 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  animation: fadeUp 1s ease both;
+}
+
+.small-text {
+  color: var(--pink);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 11px;
+  margin-bottom: 17px;
+}
+
+h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(32px, 6vw, 65px);
+  line-height: 1.2;
+  margin-bottom: 20px;
+
+  background: linear-gradient(90deg, #fff, #ff9dc8, #c8a5ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  color: var(--muted);
+  max-width: 550px;
+  width: 100%;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+/* =========================
+   4. TEDDY & BUTTONS
+========================= */
+
+.teddy {
+  font-size: clamp(50px, 9vw, 75px);
+  margin-bottom: 20px;
+  animation: teddyFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px #ff80b9aa);
+}
+
+.glow-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  max-width: 100%;
+  min-height: 48px;
+  padding: 13px 27px;
+
+  border: 1px solid #ffb5d4;
+  border-radius: 50px;
+
+  background: linear-gradient(120deg, #e74f91, #9554d9);
+  color: white;
+
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+
+  box-shadow: 0 0 20px #ec69ad66;
+  transition: 0.35s;
+}
+
+.glow-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 35px #ff76b9aa;
+}
+
+.glow-btn:focus-visible,
+nav a:focus-visible,
+.slide-btn:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+.sticker {
+  font-size: 32px;
+  margin: 35px 0;
+  animation: pulse 2s infinite;
+}
+
+.bottom-text {
+  margin-top: 50px;
+  color: #a68b9f;
+  font-size: 12px;
+}
+
+/* =========================
+   5. GLASS CARDS
+========================= */
+
+.glass-card {
+  width: min(100%, 700px);
+  padding: clamp(20px, 4vw, 35px);
+  margin: 25px auto;
+
+  border-radius: 25px;
+  background: linear-gradient(135deg, #ff6b9d22, #8f4cff22);
+  border: 1px solid #ff8fbb55;
+
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 45px #00000044;
+
+  animation: fadeUp 1s ease both;
+}
+
+.glass-card h2 {
+  font-family: "Playfair Display", serif;
+  color: #ffb2d3;
+  margin-bottom: 20px;
+}
+
+.glass-card p {
+  font-size: 14px;
+  line-height: 2;
+  color: #ead9e4;
+  margin: 15px 0;
+}
+
+.pink,
+.final-line {
+  color: #ff9bc6;
+  margin-top: 25px;
+}
+
+/* =========================
+   6. LOVE GRID
+========================= */
+
+.love-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin: 25px auto;
+}
+
+.love-grid .glass-card {
+  margin: 0;
+  min-width: 0;
+  padding: 25px 15px;
+  transition: 0.4s;
+}
+
+.love-grid .glass-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--pink);
+  box-shadow: 0 10px 35px #ff6b9d33;
+}
+
+.emoji {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+/* =========================
+   7. MEMORY SECTION
+========================= */
+
+.memories-section {
+  width: 100%;
+  min-width: 0;
+  margin: 55px 0 30px;
+}
+
+.section-heading {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(23px, 4vw, 32px);
+  color: #ffacd0;
+  margin-bottom: 30px;
+}
+
+/* =========================
+   8. RESPONSIVE SLIDESHOW
+========================= */
+
+.slideshow {
+  position: relative;
+
+  width: min(100%, 750px);
+  aspect-ratio: 16 / 10;
+  max-height: 520px;
+
+  margin-inline: auto;
+  overflow: hidden;
+
+  border-radius: clamp(12px, 3vw, 25px);
+  border: 2px solid #ff8fbb77;
+
+  box-shadow: 0 0 35px #ff6b9d33;
+  background: #241321;
+}
+
+.slideshow img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #130d20;
+  transition: opacity 0.5s ease;
+}
+
+.slide-caption {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: clamp(12px, 3vw, 25px) 12px;
+
+  color: white;
+  font-size: clamp(12px, 2.5vw, 17px);
+  text-align: center;
+
+  background: linear-gradient(transparent, #100711ef);
+}
+
+.slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: clamp(32px, 5vw, 45px);
+  height: clamp(32px, 5vw, 45px);
+
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+
+  background: #1c1020aa;
+  color: white;
+  cursor: pointer;
+
+  font-size: 17px;
+  transition: 0.3s;
+}
+
+.slide-btn:hover {
+  background: #ed5599;
+}
+
+.prev {
+  left: 12px;
+}
+.next {
+  right: 12px;
+}
+
+.slide-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.slide-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #75566c;
+  border: none;
+  cursor: pointer;
+}
+
+.slide-dot.active {
+  background: var(--pink);
+  box-shadow: 0 0 10px var(--pink);
+}
+
+/* =========================
+   9. POLAROID GALLERY
+========================= */
+
+.polaroid-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 3vw, 25px);
+  width: 100%;
+}
+
+.polaroid {
+  min-width: 0;
+  overflow: hidden;
+
+  background: #fff5f8;
+  padding: 12px 12px 22px;
+  border-radius: 5px;
+
+  transform: rotate(-2deg);
+  transition: 0.4s;
+  box-shadow: 0 10px 30px #0006;
+}
+
+.polaroid:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.polaroid:hover {
+  transform: rotate(0) translateY(-8px) scale(1.03);
+  z-index: 2;
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  object-position: center;
+  background: #eee2e8;
+}
+
+.polaroid p {
+  color: #9e4770;
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(11px, 1.5vw, 15px);
+  padding-top: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   10. FINAL SURPRISE
+========================= */
+
+.final-surprise {
+  margin-top: 65px;
+}
+
+.hidden {
+  display: none;
+  animation: fadeUp 1s ease both;
+}
+
+#hidden-message {
+  color: #ffacd0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(19px, 4vw, 27px);
+  line-height: 1.6;
+  margin-top: 35px;
+}
+
+/* =========================
+   11. FLOATING HEARTS
+========================= */
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -30px;
+  animation: rise linear forwards;
+  opacity: 0.65;
+}
+
+/* =========================
+   12. ANIMATIONS
+========================= */
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes teddyFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(4deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   13. TABLETS
+========================= */
+
+@media (max-width: 900px) {
+  .welcome,
+  .page {
+    width: min(100% - 36px, 750px);
+  }
+
+  .polaroid-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .slideshow {
+    width: 100%;
+  }
+}
+
+/* =========================
+   14. MOBILE
+========================= */
+
+@media (max-width: 600px) {
+  nav {
+    gap: 16px;
+    padding: 18px 10px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .welcome,
+  .page {
+    width: calc(100% - 28px);
+    min-height: 80vh;
+    padding: 35px 0;
+  }
+
+  .small-text {
+    letter-spacing: 1.5px;
+    font-size: 10px;
+  }
+
+  .love-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .glass-card {
+    border-radius: 18px;
+  }
+
+  .slideshow {
+    aspect-ratio: 4 / 3;
+    max-height: 400px;
+  }
+
+  .polaroid-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .polaroid {
+    padding: 8px 8px 16px;
+  }
+
+  .polaroid:hover {
+    transform: translateY(-4px);
+  }
+
+  .memories-section {
+    margin-top: 40px;
+  }
+
+  .final-surprise {
+    margin-top: 40px;
+  }
+}
+
+/* =========================
+   15. SMALL PHONES
+========================= */
+
+@media (max-width: 380px) {
+  nav {
+    gap: 11px;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  .welcome,
+  .page {
+    width: calc(100% - 22px);
+  }
+
+  .polaroid-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .polaroid img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .polaroid p {
+    font-size: 10px;
+  }
+
+  .slideshow {
+    aspect-ratio: 1 / 1;
+  }
+
+  .slide-btn {
+    width: 31px;
+    height: 31px;
+  }
+
+  .glass-card p {
+    font-size: 13px;
+  }
+}
+
+/* =========================
+   16. VERY SMALL SCREENS
+========================= */
+
+@media (max-width: 320px) {
+  h1 {
+    font-size: 27px;
+  }
+
+  .polaroid-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .polaroid img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .glow-btn {
+    padding: 12px 17px;
+    font-size: 12px;
+  }
+}
+
+/* =========================
+   17. ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
